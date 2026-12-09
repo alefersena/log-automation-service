@@ -53,7 +53,7 @@ Os dois têm `DisallowConcurrentExecution`: um job nunca roda duas vezes ao mesm
 
 ## Configuração
 
-O arquivo `config.json` fica na raiz do repositório e é o mesmo para os três projetos. Os caminhos relativos dele são resolvidos a partir da pasta onde o arquivo está — dá para rodar com `dotnet run` da raiz, com o exe publicado ou como Windows Service sem mudar nada.
+O arquivo `config.json` fica na raiz do repositório e é o mesmo para os três projetos. Os caminhos relativos dele são resolvidos a partir da pasta onde o arquivo está dá para rodar com `dotnet run` da raiz, com o exe publicado ou como Windows Service sem mudar nada.
 
 ```json
 {
@@ -287,7 +287,7 @@ O Worker é um exe só: roda como console para depurar e como Windows Service qu
 dotnet publish src/LogAutomation.Worker -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\publish
 ```
 
-O `config.json` é publicado junto do exe — ele precisa ficar na mesma pasta, porque os caminhos relativos dele são resolvidos a partir dali. Para instalar e iniciar:
+O `config.json` é publicado junto do exe ele precisa ficar na mesma pasta, porque os caminhos relativos dele são resolvidos a partir dali. Para instalar e iniciar:
 
 ```powershell
 sc.exe create LogAutomationService binPath= "C:\caminho\publish\LogAutomation.Worker.exe" start= auto
