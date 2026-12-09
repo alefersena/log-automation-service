@@ -213,7 +213,7 @@ O arquivo `config.json` fica na raiz do repositório e é o mesmo para os três 
 
 Exemplos do arquivo acima:
 
-- **CorretoraA / ServicoExemploA_Principal**: o fluxo completo — para e reinicia o serviço, copia (pulando `Cache`, `Temporarios` e `Secundario`), compacta, envia ao storage e expurga. Retenção própria: 5 dias no backup, 180 no storage.
+- **CorretoraA / ServicoExemploA_Principal**: o fluxo completo para e reinicia o serviço, copia (pulando `Cache`, `Temporarios` e `Secundario`), compacta, envia ao storage e expurga. Retenção própria: 5 dias no backup, 180 no storage.
 - **CorretoraA / ServicoExemploA_Secundario**: mesma pasta de serviço, outra subpasta de logs (`Logs\Secundario`), sem busca recursiva e sem expurgo do storage.
 - **CorretoraB / ServicoExemploB_Principal**: copia sem compactar e envia os arquivos soltos para o storage, com as retenções padrão (7 e 90 dias).
 
