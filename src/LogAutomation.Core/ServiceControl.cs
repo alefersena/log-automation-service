@@ -6,7 +6,7 @@ namespace LogAutomation.Core;
 // A implementação padrão só registra a intenção no log: ela nunca toca
 // num serviço de verdade. Num ambiente Windows real, troque por uma
 // implementação que use ServiceController
-// (System.ServiceProcess.ServiceController) — Stop() antes do backup,
+// (System.ServiceProcess.ServiceController): Stop() antes do backup,
 // Start() depois, quando RestartAfterBackup for true.
 public interface IServiceController
 {

@@ -1,9 +1,9 @@
 namespace LogAutomation.Core;
 
 // Configuração lida do config.json. Estrutura:
-//   BackupSettings.GlobalSettings — caminhos e padrões globais
-//   BackupSettings.Corretoras[]   — cada corretora tem seus serviços
-//   Quartz.Jobs[]                 — os agendamentos (expressão cron)
+//   BackupSettings.GlobalSettings: caminhos e padrões globais
+//   BackupSettings.Corretoras[]: cada corretora tem seus serviços
+//   Quartz.Jobs[]: os agendamentos (expressão cron)
 // O arquivo é o mesmo para Worker, Dashboard e Generator: fica na raiz
 // do repositório e é referenciado como link nos projetos.
 public sealed class AppConfig

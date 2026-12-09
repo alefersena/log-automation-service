@@ -8,7 +8,7 @@ namespace LogAutomation.Worker;
 // O paralelismo é controlado por um SemaphoreSlim com o limite do
 // config.json (MaximoParalelismo): no máximo N serviços ao mesmo tempo.
 // Cada pipeline adquire uma vaga antes de começar e devolve no fim,
-// mesmo se der erro — sem isso, uma falha travaria as próximas execuções.
+// mesmo se der erro. Sem isso, uma falha travaria as próximas execuções.
 public sealed class BackupOrchestrator
 {
     private readonly ILogger<BackupOrchestrator> _logger;

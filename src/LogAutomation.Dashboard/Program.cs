@@ -36,8 +36,8 @@ const string dashboardHtml = """
 </style>
 </head>
 <body>
-  <h1>Log Automation — Painel</h1>
-  <p class="muted">Atualizado em <span id="atualizado">—</span> · paralelismo máximo: <span id="paralelismo">—</span> serviço(s) por vez · atualiza sozinho a cada 10 segundos.</p>
+  <h1>Log Automation | Painel</h1>
+  <p class="muted">Atualizado em <span id="atualizado">-</span> · paralelismo máximo: <span id="paralelismo">-</span> serviço(s) por vez · atualiza sozinho a cada 10 segundos.</p>
 
   <table>
     <thead>
@@ -51,21 +51,21 @@ const string dashboardHtml = """
 
   <script>
     function fmt(iso) {
-      if (!iso) return '—';
+      if (!iso) return '-';
       const d = new Date(iso);
       return isNaN(d) ? iso : d.toLocaleString('pt-BR');
     }
     async function refresh() {
       const status = await (await fetch('/api/status')).json();
       document.getElementById('atualizado').textContent = fmt(status.generatedAt);
-      document.getElementById('paralelismo').textContent = status.maxParallelism ?? '—';
+      document.getElementById('paralelismo').textContent = status.maxParallelism ?? '-';
       const corpo = document.getElementById('linhas');
       corpo.innerHTML = (status.services || []).map(s => `
         <tr>
           <td>${s.broker}</td>
           <td>${s.name}</td>
           <td class="${s.status === 'OK' ? 'ok' : (s.status === 'Erro' ? 'erro' : '')}">${s.status}</td>
-          <td>${s.lastJob || '—'}</td>
+          <td>${s.lastJob || '-'}</td>
           <td>${fmt(s.lastRun)}</td>
           <td>${fmt(s.nextRun)}</td>
           <td>${s.filesProcessed}</td>
@@ -73,7 +73,7 @@ const string dashboardHtml = """
           <td>${s.filesPurged + (s.filesPurgedFromStorage ? ' (+' + s.filesPurgedFromStorage + ' storage)' : '')}</td>
           <td>${s.retriedUploads}</td>
           <td>${s.pendingUploads}</td>
-          <td>${s.lastError || '—'}</td>
+          <td>${s.lastError || '-'}</td>
         </tr>`).join('') || '<tr><td colspan="12">Nenhum serviço executado ainda. Inicie o Worker.</td></tr>';
 
       const config = await (await fetch('/api/config')).json();

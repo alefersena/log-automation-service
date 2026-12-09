@@ -5,14 +5,14 @@
 @inject StatusStore Store
 @implements IDisposable
 
-<PageTitle>Log Automation — Painel</PageTitle>
+<PageTitle>Log Automation | Painel</PageTitle>
 
 <div class="mx-auto max-w-7xl px-4 py-6">
     <header class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Log Automation — Painel</h1>
+        <h1 class="text-2xl font-bold text-slate-900 dark:text-slate-100">Log Automation | Painel</h1>
         <p class="mt-1 text-sm text-slate-500">
             Atualizado em @_ultimaAtualizacao ·
-            paralelismo máximo: @_relatorio?.MaxParallelism — serviço(s) por vez ·
+            paralelismo máximo: @_relatorio?.MaxParallelism, serviço(s) por vez ·
             atualiza sozinho a cada 10 segundos.
         </p>
     </header>
@@ -103,7 +103,7 @@
                         {
                             <li>
                                 <span class="font-medium">@job.JobName</span>
-                                <span class="text-slate-500">— <code class="rounded bg-slate-100 px-1 font-mono text-xs dark:bg-slate-800">@job.CronExpression</code></span>
+                                <span class="text-slate-500"><code class="rounded bg-slate-100 px-1 font-mono text-xs dark:bg-slate-800">@job.CronExpression</code></span>
                                 <span class="text-slate-500">· @(job.Enabled ? "ativo" : "desligado")</span>
                                 <p class="text-slate-500">@job.Description</p>
                             </li>
@@ -122,7 +122,7 @@
                     {
                         <li class="text-sm">
                             <span class="font-medium">@service.Alias</span>
-                            <span class="text-slate-500">— @service.FolderName\@service.LogSubfolder</span>
+                            <span class="text-slate-500">@service.FolderName\@service.LogSubfolder</span>
                             <div class="mt-1 flex flex-wrap gap-1">
                                 @foreach (var (rotulo, ligado) in Operacoes(service))
                                 {
@@ -141,7 +141,7 @@
     private static readonly CultureInfo PtBr = new("pt-BR");
 
     private StatusReport? _relatorio;
-    private string _ultimaAtualizacao = "—";
+    private string _ultimaAtualizacao = "-";
     private PeriodicTimer? _timer;
     private CancellationTokenSource? _cts;
 
@@ -183,14 +183,14 @@
     }
 
     private static string ValorOuTraco(string? valor) =>
-        string.IsNullOrWhiteSpace(valor) ? "—" : valor;
+        string.IsNullOrWhiteSpace(valor) ? "-" : valor;
 
     private static string SimNao(bool valor) => valor ? "sim" : "não";
 
     private static string FormatarData(string iso)
     {
         if (string.IsNullOrWhiteSpace(iso))
-            return "—";
+            return "-";
 
         return DateTimeOffset.TryParse(iso, out var data)
             ? data.ToString("g", PtBr)
