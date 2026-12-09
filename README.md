@@ -209,7 +209,7 @@ O arquivo `config.json` fica na raiz do repositório e é o mesmo para os três 
 | `CustomRetentionDaysBkp` | Retenção do backup em dias, só para este serviço. `null` usa o padrão global. |
 | `CustomStorageRetentionDays` | Retenção do storage em dias, só para este serviço. `null` usa o padrão global. |
 | `CustomStoragePath` | Destino próprio no storage. `null` usa `<StoragePath>/<corretora>/<alias>`. |
-| `ExcludeSubfolders` | Subpastas ignoradas na coleta, por nome relativo à pasta de logs. No exemplo, o serviço principal exclui `Secundario`, que é a pasta do segundo serviço — sem isso, os logs dele seriam processados duas vezes. |
+| `ExcludeSubfolders` | Subpastas ignoradas na coleta, por nome relativo à pasta de logs. No exemplo, o serviço principal exclui `Secundario`, que é a pasta do segundo serviço. Sem isso, os logs dele seriam processados duas vezes. |
 
 Exemplos do arquivo acima:
 
@@ -219,23 +219,23 @@ Exemplos do arquivo acima:
 
 ## Paralelismo
 
-O orquestrador roda os serviços com `Task.WhenAll`, mas o `SemaphoreSlim` com o limite de `MaximoParalelismo` garante que no máximo N pipelines estejam ativos ao mesmo tempo. Cada serviço adquire uma vaga antes de começar e devolve no `finally`, mesmo se der erro — sem isso, uma falha travaria as próximas execuções. O limite em vigor aparece no log do ciclo, no `status.json` (`MaxParallelism`) e no painel.
+O orquestrador roda os serviços com `Task.WhenAll`, mas o `SemaphoreSlim` com o limite de `MaximoParalelismo` garante que no máximo N pipelines estejam ativos ao mesmo tempo. Cada serviço adquire uma vaga antes de começar e devolve no `finally`, mesmo se der erro. Sem isso, uma falha travaria as próximas execuções. O limite em vigor aparece no log do ciclo, no `status.json` (`MaxParallelism`) e no painel.
 
-O pipeline em si é I/O síncrono; o orquestrador roda cada serviço num `Task.Run` para o semáforo valer de verdade — sem ele, os serviços rodariam um após o outro na mesma thread.
+O pipeline em si é I/O síncrono; o orquestrador roda cada serviço num `Task.Run` para o semáforo valer de verdade. Sem ele, os serviços rodariam um após o outro na mesma thread.
 
 ## Compactação
 
-O 7-Zip é acionado pelo caminho do `SevenZipPath` (`7z.exe a -t7z`), igual ao original. Se o executável não existir naquele caminho, o projeto usa zip (`System.IO.Compression`) e registra um aviso no log — foi assim que o teste rodou neste ambiente, e o comportamento é o mesmo do lado de fora: pacote criado, enviado e verificado do mesmo jeito.
+O 7-Zip é acionado pelo caminho do `SevenZipPath` (`7z.exe a -t7z`), igual ao original. Se o executável não existir naquele caminho, o projeto usa zip (`System.IO.Compression`) e registra um aviso no log. Foi assim que o teste rodou neste ambiente, e o comportamento é o mesmo do lado de fora: pacote criado, enviado e verificado do mesmo jeito.
 
 ## Controle do serviço
 
-Quando `ControlaServico` é `true`, o pipeline para o serviço antes de mexer nos logs e reinicia depois, quando `RestartAfterBackup` é `true`. A implementação padrão (`SimulatedServiceController`) só registra a intenção no log — ela nunca toca num serviço de verdade. Num ambiente Windows real, troque por uma implementação com `ServiceController` (`System.ServiceProcess.ServiceController`).
+Quando `ControlaServico` é `true`, o pipeline para o serviço antes de mexer nos logs e reinicia depois, quando `RestartAfterBackup` é `true`. A implementação padrão (`SimulatedServiceController`) só registra a intenção no log. Ela nunca toca num serviço de verdade. Num ambiente Windows real, troque por uma implementação com `ServiceController` (`System.ServiceProcess.ServiceController`).
 
 ## SHA-256 e retry
 
 Cada pacote enviado ao storage vai acompanhado de um arquivo `.sha256` com o hash do pacote, no formato do `sha256sum`. Quando o expurgo apaga um pacote do storage, o `.sha256` dele vai junto; arquivos `.sha256` sem pacote também são removidos.
 
-Se o envio falhar (storage fora do ar, por exemplo), o pacote é registrado em `data/pending.json` e o ciclo segue — o backup já foi feito, então a falha de envio não é erro do ciclo. O job de retry lê esse arquivo e tenta o envio de novo. O destino é recalculado do config atual: se o caminho do storage foi corrigido depois da falha, o retry usa o caminho novo.
+Se o envio falhar (storage fora do ar, por exemplo), o pacote é registrado em `data/pending.json` e o ciclo segue. O backup já foi feito, então a falha de envio não é erro do ciclo. O job de retry lê esse arquivo e tenta o envio de novo. O destino é recalculado do config atual: se o caminho do storage foi corrigido depois da falha, o retry usa o caminho novo.
 
 ## Como rodar
 
