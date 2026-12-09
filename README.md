@@ -1,6 +1,6 @@
 # log-automation-service
 
-Worker Service em .NET 8 que cuida do ciclo de vida dos logs de vários serviços: copia, compacta com 7-Zip, envia para o storage com SHA-256 e faz o expurgo. Tudo configurado num único `config.json`, organizado por corretora e serviço, e agendado com Quartz — o próprio serviço agenda as execuções, sem depender do Agendador de Tarefas do Windows ou de cron externo.
+Worker Service em .NET 8 que cuida do ciclo de vida dos logs de vários serviços: copia, compacta com 7-Zip, envia para o storage com SHA-256 e faz o expurgo. Tudo configurado num único `config.json`, organizado por corretora e serviço, e agendado com Quartz  o próprio serviço agenda as execuções, sem depender do Agendador de Tarefas do Windows ou de cron externo.
 
 
 ## O problema
