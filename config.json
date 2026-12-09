@@ -1,0 +1,122 @@
+{
+  "BackupSettings": {
+    "Corretoras": [
+      {
+        "Name": "CorretoraA",
+        "Services": [
+          {
+            "Alias": "ServicoExemploA_Principal",
+            "ControlaServico": true,
+            "FolderName": "ServicoExemploA",
+            "LogSubfolder": "Logs",
+            "Operations": {
+              "Backup": true,
+              "CleanupEmptyDir": true,
+              "Compact": true,
+              "CustomRetentionDaysBkp": 5,
+              "CustomStoragePath": null,
+              "CustomStorageRetentionDays": 180,
+              "ExcludeSubfolders": [
+                "Cache",
+                "Temporarios",
+                "Secundario"
+              ],
+              "PurgeBackup": true,
+              "PurgeStorage": true,
+              "SendToStorage": true
+            },
+            "RecursiveSearch": true,
+            "RestartAfterBackup": true,
+            "ServiceName": "ServicoExemploA"
+          },
+          {
+            "Alias": "ServicoExemploA_Secundario",
+            "ControlaServico": true,
+            "FolderName": "ServicoExemploA",
+            "LogSubfolder": "Logs\\Secundario",
+            "Operations": {
+              "Backup": true,
+              "CleanupEmptyDir": false,
+              "Compact": true,
+              "CustomRetentionDaysBkp": 3,
+              "CustomStoragePath": null,
+              "CustomStorageRetentionDays": null,
+              "ExcludeSubfolders": [],
+              "PurgeBackup": true,
+              "PurgeStorage": false,
+              "SendToStorage": true
+            },
+            "RecursiveSearch": false,
+            "RestartAfterBackup": true,
+            "ServiceName": "ServicoExemploA"
+          }
+        ]
+      },
+      {
+        "Name": "CorretoraB",
+        "Services": [
+          {
+            "Alias": "ServicoExemploB_Principal",
+            "ControlaServico": false,
+            "FolderName": "ServicoExemploB",
+            "LogSubfolder": "Logs",
+            "Operations": {
+              "Backup": true,
+              "CleanupEmptyDir": false,
+              "Compact": false,
+              "CustomRetentionDaysBkp": null,
+              "CustomStoragePath": null,
+              "CustomStorageRetentionDays": null,
+              "ExcludeSubfolders": [],
+              "PurgeBackup": true,
+              "PurgeStorage": true,
+              "SendToStorage": true
+            },
+            "RecursiveSearch": true,
+            "RestartAfterBackup": false,
+            "ServiceName": "ServicoExemploB"
+          }
+        ]
+      }
+    ],
+    "GlobalSettings": {
+      "DefaultBackupRetentionDays": 7,
+      "DefaultStorageRetentionDays": 90,
+      "EnableBackup": true,
+      "MaximoParalelismo": 4,
+      "PendingFilePath": "data/pending.json",
+      "RootPath": "sample-data/servicos",
+      "SevenZipPath": "C:\\Program Files\\7-Zip\\7z.exe",
+      "StatusFilePath": "data/status.json",
+      "StoragePath": "sample-data/storage",
+      "TempBase": "sample-data/temp"
+    }
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "Quartz": "Warning"
+    }
+  },
+  "Quartz": {
+    "Jobs": [
+      {
+        "CronExpression": "0 0 2 * * ?",
+        "Description": "Ciclo diário de backup, compactação, envio ao storage com SHA-256 e expurgo às 02:00",
+        "Enabled": true,
+        "JobGroup": "BackupGroup",
+        "JobName": "RotinaDiariaBackupLogs",
+        "TriggerName": "TriggerDiaria02h"
+      },
+      {
+        "CronExpression": "0 30 * * * ?",
+        "Description": "Reverifica pacotes pendentes caso o storage tenha ficado indisponível",
+        "Enabled": true,
+        "JobGroup": "BackupGroup",
+        "JobName": "RetryStoragePendentes",
+        "TriggerName": "TriggerRetryHoraEmHora"
+      }
+    ]
+  }
+}

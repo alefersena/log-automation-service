@@ -1,0 +1,8 @@
+bin/
+obj/
+out/
+data/
+sample-data/
+.vs/
+*.user
+node_modules/
